@@ -5,6 +5,8 @@ import axios from 'axios';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { useLogin } from '../../hooks/useLogin';
+import { isDemoMode } from '../../lib/api-client';
+import { resetDemoData } from '../../lib/demo-api';
 
 const loginSchema = z.object({
   email: z.string().email('Enter a valid email address'),
@@ -83,6 +85,21 @@ export default function LoginPage() {
         <p className="mt-6 text-center text-xs text-slate-400">
           Demo: staff@acme.test / approver@acme.test — password123
         </p>
+        {isDemoMode && (
+          <p className="mt-2 text-center text-xs text-slate-400">
+            Demo mode: sample data is stored in this browser.{' '}
+            <button
+              type="button"
+              onClick={() => {
+                resetDemoData();
+                window.location.reload();
+              }}
+              className="underline hover:text-slate-600"
+            >
+              Reset demo data
+            </button>
+          </p>
+        )}
       </div>
     </div>
   );
